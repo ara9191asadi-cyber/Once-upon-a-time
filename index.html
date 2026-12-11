@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>روزی روزگاری | Once Upon a Time</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(135deg, #1a4a3a 0%, #2d6b4f 40%, #c9a84c 100%);
+      font-family: 'Segoe UI', Tahoma, 'Iranian Sans', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      color: #2a3a2e;
+    }
+
+    .drama-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 252, 245, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem 3rem 2rem 2rem;
+      box-shadow: 0 30px 60px rgba(20, 60, 40, 0.45), 0 0 0 3px rgba(255, 248, 220, 0.7);
+      overflow: hidden;
+      border: 1px solid rgba(255, 248, 220, 0.95);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .drama-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 40px 70px rgba(20, 60, 40, 0.55), 0 0 0 3px rgba(255, 248, 220, 0.9);
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: linear-gradient(120deg, #e8f5e9 0%, #fff8e1 100%);
+      padding: 2rem 2rem 1.5rem 2rem;
+      gap: 2rem;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "🏰";
+      position: absolute;
+      bottom: 10px;
+      left: 30px;
+      font-size: 5rem;
+      opacity: 0.1;
+      transform: rotate(-10deg);
+      pointer-events: none;
+    }
+
+    .poster {
+      flex: 0 0 180px;
+      height: 240px;
+      background: linear-gradient(135deg, #2d6b4f, #c9a84c);
+      border-radius: 24px;
+      box-shadow: 0 20px 30px -8px rgba(20, 60, 40, 0.5), inset 0 0 0 2px rgba(255, 248, 220, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster span {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-top: 0.5rem;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .poster::before {
+      content: "★";
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 1.6rem;
+      color: #fff9c4;
+      text-shadow: 0 0 15px #ffe066;
+    }
+
+    .poster::after {
+      content: "2011";
+      position: absolute;
+      bottom: 10px; left: 0; right: 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 2px;
+    }
+
+    .title-block { flex: 1 1 300px; }
+
+    .title-block h1 {
+      font-size: clamp(2rem, 5.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(to left, #1a4a3a, #2d6b4f, #8a7a3a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.6rem;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      color: #4a5a4e;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .subhead .badge {
+      background: linear-gradient(90deg, #2d6b4f, #c9a84c);
+      color: #ffffff;
+      padding: 0.25rem 1rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(45, 107, 79, 0.4);
+    }
+
+    .subhead .tagline {
+      font-style: italic;
+      color: #8a7a3a;
+      border-right: 2px solid #c9a84c;
+      padding-right: 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #2d6b4f, #8a7a3a);
+      padding: 0.9rem 2rem;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+    }
+
+    .stars { color: #fff9c4; letter-spacing: 3px; }
+
+    .story-section {
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffffff;
+    }
+
+    .synopsis { flex: 2 1 350px; }
+
+    .synopsis h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #2d6b4f;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .synopsis h2::before {
+      content: "▌";
+      color: #c9a84c;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .synopsis p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: #2a3a2e;
+      text-align: justify;
+      background: #f4faf6;
+      padding: 1.2rem;
+      border-radius: 24px;
+      border-right: 4px solid #c9a84c;
+      box-shadow: 0 6px 18px rgba(45, 107, 79, 0.12);
+    }
+
+    .cast-box {
+      flex: 1 1 220px;
+      background: linear-gradient(135deg, #e8f5e9, #fff8e1);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 24px rgba(45, 107, 79, 0.15);
+      border: 1px solid #d4e8d4;
+    }
+
+    .cast-box h3 {
+      font-size: 1.2rem;
+      color: #2d6b4f;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cast-box ul { list-style: none; }
+
+    .cast-box li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      color: #2a3a2e;
+      font-size: 1rem;
+      border-bottom: 1px dashed #d4e8d4;
+      padding-bottom: 0.6rem;
+    }
+
+    .cta-section {
+      background: linear-gradient(90deg, #e8f5e9, #fff8e1);
+      padding: 1.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border-top: 2px solid #d4e8d4;
+    }
+
+    .cta-text {
+      font-size: 1.2rem;
+      color: #2a3a2e;
+    }
+
+    .cta-text strong {
+      color: #2d6b4f;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-left: 6px;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #2d6b4f, #c9a84c);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(45, 107, 79, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn:hover {
+      background: linear-gradient(90deg, #3a7f5f, #d4b85c);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px -6px rgba(45, 107, 79, 0.7);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #2d6b4f;
+      border: 2px solid #2d6b4f;
+      box-shadow: 0 4px 12px rgba(45, 107, 79, 0.2);
+    }
+
+    .btn-outline:hover {
+      background: #e8f5e9;
+      color: #8a7a3a;
+      border-color: #c9a84c;
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      background: #2d6b4f;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 650px) {
+      .hero { padding: 1.5rem; justify-content: center; text-align: center; }
+      .poster { flex: 0 0 150px; height: 200px; font-size: 2.8rem; }
+      .title-block h1 { font-size: 1.8rem; }
+      .subhead { justify-content: center; }
+      .meta-bar { justify-content: center; gap: 10px 20px; padding: 0.9rem 1rem; }
+      .story-section { padding: 1.5rem; }
+      .cta-section { flex-direction: column; text-align: center; padding: 1.5rem; }
+      .btn-group { justify-content: center; width: 100%; }
+      .btn { flex: 1; min-width: 130px; padding: 0.8rem 1rem; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="drama-card">
+    <div class="hero">
+      <div class="poster">
+        🏰
+        <span>استوری‌بروک</span>
+      </div>
+      <div class="title-block">
+        <h1>روزی روزگاری</h1>
+        <div class="subhead">
+          <span class="badge">فانتزی | درام | ماجراجویی</span>
+          <span class="tagline">«جادو واقعی است»</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-bar">
+      <div class="meta-item">⭐ <span class="stars">۷.۷</span> / ۱۰</div>
+      <div class="meta-item">🎬 سازنده: ادوارد کیتسیز، آدام هورویتز</div>
+      <div class="meta-item">📺 ۷ فصل (۲۰۱۱–۲۰۱۸)</div>
+      <div class="meta-item">📡 شبکه: ABC</div>
+      <div class="meta-item">🏰 ۲۸ سال نفرین</div>
+    </div>
+
+    <div class="story-section">
+      <div class="synopsis">
+        <h2>داستان سریال</h2>
+        <p>
+          «اما سوان» یک ضامن وثیقه است که در شب تولد ۲۸ سالگی‌اش، پسر ۱۰ ساله‌ای به نام «هنری» در خانه‌اش را می‌زند و ادعا می‌کند پسر اوست که سال‌ها پیش به فرزندخواندگی داده است. 
+          هنری او را به شهر کوچک «استوری‌بروک» در ایالت مین می‌برد و می‌گوید ساکنان آنجا در واقع شخصیت‌های افسانه‌ای هستند که توسط نفرین «ملکه شیطانی» خاطراتشان پاک شده و ۲۸ سال است که در یک زندگی تکراری گیر افتاده‌اند. 
+          اما سوان ابتدا باور نمی‌کند، اما به تدریج درمی‌یابد که تنها او می‌تواند این نفرین را بشکند و خاطرات از دست رفته را بازگرداند [citation:6].
+        </p>
+      </div>
+      <div class="cast-box">
+        <h3>🎭 بازیگران اصلی</h3>
+        <ul>
+          <li><span>👩</span> جنیفر موریسون (اما سوان)</li>
+          <li><span>👸</span> جنیفر گودوین (سفیدبرفی)</li>
+          <li><span>👑</span> لانا پاریلا (ملکه شیطانی)</li>
+          <li><span>🧙</span> رابرت کارلایل (رامپل‌استیلتسکین)</li>
+          <li><span>⚓</span> کالین اودونوگو (کاپیتان هوک)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <div class="cta-text">
+        <strong>به استوری‌بروک سفر کنید</strong> و راز نفرین را کشف کنید
+      </div>
+      <div class="btn-group">
+        <a href="#" class="btn">▶ تماشای سریال</a>
+        <a href="https://www.namasha.com/v/xr4UzWCo" target="_blank" rel="noopener" class="btn btn-outline">🎬 تماشای تریلر (نماشا)</a>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      «روزی روزگاری» | Once Upon a Time | سریال آمریکایی ۲۰۱۱–۲۰۱۸ | شبکه ABC
+    </div>
+  </div>
+</body>
+</html>
